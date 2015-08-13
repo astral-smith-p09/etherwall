@@ -30,7 +30,6 @@ namespace Etherwall {
     class AccountModel : public QAbstractListModel
     {
         Q_OBJECT
-        Q_PROPERTY(QString error MEMBER fError NOTIFY errorChanged STORED false FINAL)
     public:
         AccountModel(const EtherIPC& ipc);
         QString getError() const;
@@ -45,17 +44,13 @@ namespace Etherwall {
         void getAccountsDone(const AccountList& list);
         void newAccountDone(const QString& hash, int index);
         void deleteAccountDone(bool result, int index);
-        void error(const QString& error, int code);
     signals:
         void connectToServerIPC(const QString& path);
         void getAccountsIPC();
         void newAccountIPC(const QString& password, int index);
         void deleteAccountIPC(const QString& hash, const QString& password, int index);
-
-        void errorChanged(const QString& error);
     private:
         AccountList fAccountList;
-        QString fError;
 
         void refresh();
     };
