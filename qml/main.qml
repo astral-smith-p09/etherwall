@@ -56,9 +56,6 @@ ApplicationWindow {
             }
         }
 
-        Tab {
-            id: settingsTab
-            title: "Settings"
-        }
+        SettingsTab {}
     }
 }
