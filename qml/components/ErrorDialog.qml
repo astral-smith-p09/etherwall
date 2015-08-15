@@ -24,6 +24,7 @@ import QtQuick.Dialogs 1.2
 
 Dialog {
     title: qsTr("Error")
+    standardButtons: StandardButton.Ok
     property string error
 
     Label {
