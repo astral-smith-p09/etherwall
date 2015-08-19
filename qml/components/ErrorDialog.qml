@@ -20,21 +20,18 @@
 
 import QtQuick 2.0
 import QtQuick.Controls 1.1
-import QtQuick.Dialogs 1.2
 
-Dialog {
+BaseDialog {
     title: qsTr("Error")
-    standardButtons: StandardButton.Ok
-    property string error
 
-    Label {
-        anchors.horizontalCenter: parent.horizontalCenter
-        text: error
-        wrapMode: Text.Wrap
-        width: parent.width
-
-        Keys.onEscapePressed: {
-            close()
+    Button {
+        text: "OK"
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.margins: 10
+        onClicked: {
+           close()
+           accepted()
         }
     }
 }
