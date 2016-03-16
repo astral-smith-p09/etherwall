@@ -35,8 +35,6 @@ Window {
     minimumHeight: 1.5 * dpi
     maximumWidth: 8 * dpi
     maximumHeight: 3 * dpi
-    width: 6 * dpi
-    height: 1.5 * dpi
     x: Screen.width / 2.0 - width / 2.0
     y: Screen.height / 2.0 - height / 2.0
     //flags: Qt.CustomizeWindowHint | Qt.WindowTitleHint | Qt.WindowCloseButtonHint
