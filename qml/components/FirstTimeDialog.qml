@@ -69,6 +69,7 @@ Window {
         SettingsContent {
             anchors.left: parent.left
             anchors.right: parent.right
+            height: parent.height / 2.0
         }
 
         Row {
@@ -84,6 +85,9 @@ Window {
                 onClicked: {
                     ipc.init();
                     settings.setValue("program/firstrun", new Date())
+                    // set hf decision too so we don't get pestered
+                    settings.setValue("geth/hardfork", settings.value("geth/hardfork", true))
+
                     ftWindow.close()
                 }
             }
